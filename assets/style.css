@@ -1,0 +1,293 @@
+/* ==========================================================================
+   昆明理工大学 · 马敬博个人网站 —— 全站共享样式
+   页面：index.html / about.html / projects.html / contact.html
+   主色：深蓝（沉稳、理工）  强调色：橙（活力、点缀）
+   ========================================================================== */
+
+/* ---------- 设计变量 ---------- */
+:root {
+  --color-primary: #1f3a5f;        /* 主色：深蓝 */
+  --color-primary-dark: #16283f;   /* 主色加深：页脚、悬停 */
+  --color-accent: #f0842c;         /* 强调色：橙 */
+  --color-accent-soft: #fde8d5;    /* 强调色浅底 */
+  --color-bg: #f6f8fb;             /* 页面背景 */
+  --color-card: #ffffff;           /* 卡片背景 */
+  --color-text: #2b2f36;           /* 正文文字 */
+  --color-text-muted: #6b7480;     /* 次要文字 */
+  --color-border: #e4e9f0;         /* 分隔线 */
+  --font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei",
+               "PingFang SC", "Hiragino Sans GB", sans-serif;
+  --radius: 12px;
+  --shadow: 0 2px 10px rgba(31, 58, 95, 0.08);
+  --max-width: 1080px;
+}
+
+/* ---------- 基础重置 ---------- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.75;
+  color: var(--color-text);
+  background-color: var(--color-bg);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  max-width: 100%;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: var(--color-primary);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+a:hover {
+  color: var(--color-accent);
+}
+
+/* ---------- 顶部导航 ---------- */
+.site-header {
+  background: var(--color-primary);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+}
+
+.nav-inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 60px;
+}
+
+.brand {
+  color: #fff;
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+}
+
+.brand:hover {
+  color: var(--color-accent);
+}
+
+.nav-links {
+  display: flex;
+  gap: 6px;
+  list-style: none;
+}
+
+.nav-links a {
+  display: inline-block;
+  color: #dbe4f0;
+  padding: 6px 16px;
+  border-radius: 20px;
+  font-size: 0.95rem;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.nav-links a:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+/* 当前页高亮 */
+.nav-links a.active {
+  color: var(--color-primary-dark);
+  background: #fff;
+  font-weight: 700;
+}
+
+/* ---------- 页面主体 ---------- */
+.page {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 40px 20px 56px;
+}
+
+/* ---------- 区块标题 ---------- */
+.section-title {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--color-primary);
+  margin-bottom: 8px;
+}
+
+.section-title::before {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 1.2em;
+  background: var(--color-accent);
+  border-radius: 3px;
+  margin-right: 10px;
+  vertical-align: -0.18em;
+}
+
+.section-sub {
+  color: var(--color-text-muted);
+  margin-bottom: 28px;
+  font-size: 0.98rem;
+}
+
+/* ---------- 卡片 ---------- */
+.card {
+  background: var(--color-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: 28px;
+  box-shadow: var(--shadow);
+  margin-bottom: 20px;
+}
+
+.card h3 {
+  color: var(--color-primary);
+  font-size: 1.2rem;
+  margin-bottom: 10px;
+}
+
+/* ---------- 按钮 ---------- */
+.btn {
+  display: inline-block;
+  background: var(--color-accent);
+  color: #fff;
+  font-weight: 600;
+  padding: 10px 24px;
+  border-radius: 24px;
+  transition: background 0.2s ease, transform 0.1s ease;
+}
+
+.btn:hover {
+  background: #d9741b;
+  color: #fff;
+  transform: translateY(-1px);
+}
+
+.btn-ghost {
+  display: inline-block;
+  border: 2px solid var(--color-primary);
+  color: var(--color-primary);
+  font-weight: 600;
+  padding: 8px 22px;
+  border-radius: 24px;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.btn-ghost:hover {
+  background: var(--color-primary);
+  color: #fff;
+}
+
+/* ---------- 页脚 ---------- */
+.site-footer {
+  background: var(--color-primary-dark);
+  color: #b9c6d8;
+  text-align: center;
+  padding: 28px 20px;
+  font-size: 0.9rem;
+  line-height: 1.8;
+}
+
+.site-footer a {
+  color: #fff;
+}
+
+.site-footer a:hover {
+  color: var(--color-accent);
+}
+
+.footer-school {
+  color: #e8eef6;
+  font-weight: 600;
+}
+
+/* ---------- 工具类 ---------- */
+.text-muted {
+  color: var(--color-text-muted);
+}
+
+.tag {
+  display: inline-block;
+  background: var(--color-accent-soft);
+  color: #b35c12;
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 2px 12px;
+  border-radius: 12px;
+  margin-right: 6px;
+  margin-bottom: 6px;
+}
+
+/* ---------- 响应式（窄屏 / 手机 375px） ---------- */
+@media (max-width: 640px) {
+  .nav-inner {
+    flex-direction: column;
+    height: auto;
+    padding: 10px 12px;
+    gap: 6px;
+  }
+
+  .brand {
+    align-self: center;
+  }
+
+  .nav-links {
+    width: 100%;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+
+  .nav-links a {
+    padding: 5px 10px;
+    font-size: 0.85rem;
+    white-space: nowrap;
+  }
+
+  .page {
+    padding: 24px 14px 40px;
+  }
+
+  .section-title {
+    font-size: 1.3rem;
+  }
+
+  .card {
+    padding: 18px;
+  }
+
+  body {
+    font-size: 15px;
+  }
+
+  /* 首页标题与标签防溢出 */
+  h1 {
+    font-size: 1.5rem !important;
+    word-break: break-word;
+  }
+
+  .tag {
+    font-size: 0.75rem;
+    padding: 2px 9px;
+    margin-right: 4px;
+  }
+}
